@@ -1,0 +1,15 @@
+syntax = "proto3";
+option go_package = "pragma/transaction";
+
+service TransactionService {
+	rpc Transaction (TransactionRequest) returns (TransactionResponse);
+}
+
+message TransactionRequest {
+	string account_id = 1;
+	double amount = 2;
+}
+
+message TransactionResponse {
+	string status = 1;
+}

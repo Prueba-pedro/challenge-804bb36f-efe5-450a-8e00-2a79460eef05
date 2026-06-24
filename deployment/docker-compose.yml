@@ -1,0 +1,18 @@
+version: '3'
+services:
+  transaction-service:
+    build:
+      context:.
+      dockerfile: deployment/transaction-service/Dockerfile
+    ports:
+      - "50051:50051"
+    depends_on:
+      - transaction-db
+  transaction-db:
+    image: postgres:13
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: transaction_db
+    ports:
+      - "5432:5432"
